@@ -1,0 +1,1327 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#65085f">
+<title>Nara Espaço Beleza</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --purple:#65085f;
+  --deep:#390638;
+  --pink:#c52b88;
+  --lilac:#f5eafb;
+  --gold:#c49a45;
+  --text:#38223b;
+  --muted:#806d81;
+  --bg:#fffafd;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+button,a { font:inherit; }
+button { cursor:pointer; }
+a { text-decoration:none; }
+
+header {
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:rgba(255,250,253,.96);
+  backdrop-filter:blur(15px);
+  border-bottom:1px solid #f0d9ed;
+}
+
+.nav-container {
+  max-width:1200px;
+  margin:auto;
+  padding:13px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo {
+  display:flex;
+  flex-direction:column;
+  color:var(--purple);
+  line-height:1;
+}
+
+.logo-name {
+  font-family:'Playfair Display',serif;
+  font-size:31px;
+  font-weight:700;
+  font-style:italic;
+}
+
+.logo-subtitle {
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:800;
+  text-align:center;
+  margin-top:4px;
+}
+
+.nav-menu {
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+
+.nav-link {
+  background:transparent;
+  border:0;
+  padding:11px 14px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:700;
+  border-radius:30px;
+  transition:.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color:white;
+  background:var(--purple);
+}
+
+.menu-toggle {
+  display:none;
+  background:var(--purple);
+  color:white;
+  border:0;
+  width:42px;
+  height:42px;
+  border-radius:12px;
+  font-size:22px;
+}
+
+.page {
+  display:none;
+  min-height:75vh;
+  animation:pageIn .4s ease;
+}
+
+.page.active { display:block; }
+
+@keyframes pageIn {
+  from { opacity:0; transform:translateY(10px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.container {
+  width:90%;
+  max-width:1150px;
+  margin:auto;
+}
+
+.section { padding:75px 0; }
+
+.section-heading {
+  text-align:center;
+  margin-bottom:40px;
+}
+
+.section-heading span {
+  color:var(--pink);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.section-heading h2 {
+  color:var(--purple);
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,5vw,43px);
+  margin:10px 0;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:14px;
+  max-width:580px;
+  margin:auto;
+  line-height:1.7;
+}
+
+.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  padding:15px 25px;
+  border-radius:35px;
+  border:0;
+  background:linear-gradient(120deg,var(--purple),var(--pink));
+  color:white;
+  font-weight:700;
+  font-size:14px;
+  transition:.3s;
+}
+
+.btn:hover { transform:translateY(-3px); }
+
+.btn-outline {
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--purple);
+}
+
+/* INÍCIO */
+
+.hero {
+  background:
+    radial-gradient(circle at 90% 15%,#e9c5f1,transparent 30%),
+    radial-gradient(circle at 0% 100%,#f6d5eb,transparent 35%),
+    linear-gradient(130deg,#fff8fd,#f8e9f8);
+  padding:100px 0 90px;
+}
+
+.hero-content { max-width:750px; }
+
+.hero-label {
+  display:inline-block;
+  padding:9px 17px;
+  border:1px solid #e7c8df;
+  border-radius:30px;
+  color:var(--pink);
+  font-size:12px;
+  font-weight:800;
+  margin-bottom:25px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  color:var(--purple);
+  font-size:clamp(43px,8vw,76px);
+  line-height:1.12;
+  margin-bottom:22px;
+}
+
+.hero h1 em { color:var(--pink); }
+
+.hero p {
+  color:var(--muted);
+  font-size:16px;
+  line-height:1.9;
+  max-width:550px;
+  margin-bottom:30px;
+}
+
+.hero-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:13px;
+}
+
+.hero-photo {
+  width:100%;
+  max-width:500px;
+  height:320px;
+  object-fit:cover;
+  border-radius:25px;
+  margin-top:35px;
+  box-shadow:0 15px 35px rgba(80,15,75,.15);
+}
+
+.hero-bottom {
+  display:flex;
+  gap:35px;
+  flex-wrap:wrap;
+  margin-top:35px;
+}
+
+.hero-stat strong {
+  display:block;
+  color:var(--purple);
+  font-size:19px;
+}
+
+.hero-stat span {
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* DESTAQUES */
+
+.highlights { padding:55px 0; background:white; }
+
+.highlight-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.highlight {
+  text-align:center;
+  padding:25px 15px;
+  border-radius:18px;
+  background:var(--bg);
+  border:1px solid #f4e2f1;
+}
+
+.highlight-icon { font-size:30px; margin-bottom:12px; }
+
+.highlight h3 {
+  color:var(--purple);
+  font-size:15px;
+  margin-bottom:7px;
+}
+
+.highlight p {
+  font-size:12px;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+/* SERVIÇOS */
+
+.services-banner {
+  background:linear-gradient(130deg,var(--deep),var(--purple),#9d237e);
+  padding:55px 0;
+  color:white;
+  text-align:center;
+}
+
+.services-banner h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(35px,6vw,52px);
+  margin-bottom:12px;
+}
+
+.services-banner p { color:#f5dff1; }
+
+.category-list {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:35px;
+}
+
+.category-btn {
+  padding:12px 20px;
+  border-radius:30px;
+  border:1px solid #e8d2e5;
+  background:white;
+  color:var(--purple);
+  font-size:13px;
+  font-weight:700;
+}
+
+.category-btn.active,
+.category-btn:hover {
+  background:var(--purple);
+  color:white;
+  border-color:var(--purple);
+}
+
+.service-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:17px;
+}
+
+.service-card {
+  background:white;
+  padding:24px;
+  border-radius:17px;
+  border:1px solid #f1e2ef;
+  box-shadow:0 12px 35px rgba(80,15,75,.07);
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+  transition:.3s;
+}
+
+.service-card:hover { transform:translateY(-5px); }
+
+.service-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.service-icon {
+  width:44px;
+  height:44px;
+  background:var(--lilac);
+  color:var(--purple);
+  display:grid;
+  place-items:center;
+  border-radius:13px;
+  font-size:22px;
+  flex-shrink:0;
+}
+
+.service-card h3 {
+  font-size:16px;
+  color:var(--purple);
+  flex:1;
+  padding-top:11px;
+}
+
+.service-price {
+  color:var(--pink);
+  font-size:13px;
+  font-weight:800;
+  padding-top:12px;
+}
+
+.service-card p {
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+.service-footer {
+  padding-top:13px;
+  border-top:1px solid #f3e7f1;
+}
+
+.service-footer button {
+  color:var(--purple);
+  font-weight:800;
+  font-size:12px;
+  background:transparent;
+  border:0;
+}
+
+.price-note {
+  text-align:center;
+  margin-top:30px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* SOBRE */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
+}
+
+.about-image {
+  width:100%;
+  height:410px;
+  object-fit:cover;
+  border-radius:25px;
+  box-shadow:0 12px 35px rgba(80,15,75,.1);
+}
+
+.about-text h2 {
+  color:var(--purple);
+  font-family:'Playfair Display',serif;
+  font-size:39px;
+  margin:12px 0 20px;
+}
+
+.about-text p {
+  font-size:14px;
+  line-height:1.9;
+  color:var(--muted);
+  margin-bottom:17px;
+}
+
+.about-tag {
+  color:var(--pink);
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:2px;
+}
+
+/* GALERIA */
+
+.gallery-intro {
+  background:linear-gradient(130deg,#fff4fc,#f2e4f8);
+  padding:55px 0;
+  text-align:center;
+}
+
+.gallery-intro h1 {
+  font-family:'Playfair Display',serif;
+  color:var(--purple);
+  font-size:clamp(35px,6vw,50px);
+  margin-bottom:12px;
+}
+
+.gallery-intro p { color:var(--muted); font-size:14px; }
+
+.gallery-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.gallery-card {
+  background:white;
+  border:1px solid #f0e0ed;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 12px 35px rgba(80,15,75,.07);
+  transition:.3s;
+}
+
+.gallery-card:hover { transform:translateY(-5px); }
+
+.gallery-media {
+  position:relative;
+  aspect-ratio:4/5;
+  background:#f2e4f8;
+  overflow:hidden;
+}
+
+.gallery-media img,
+.gallery-media video {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.gallery-media video { background:#1c101c; }
+
+.media-type {
+  position:absolute;
+  top:12px;
+  left:12px;
+  padding:7px 11px;
+  background:rgba(57,6,56,.82);
+  color:white;
+  border-radius:30px;
+  font-size:11px;
+  font-weight:700;
+  pointer-events:none;
+}
+
+.gallery-caption { padding:16px; }
+
+.gallery-caption h3 {
+  font-size:15px;
+  color:var(--purple);
+  margin-bottom:5px;
+}
+
+.gallery-caption p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.gallery-disclaimer {
+  max-width:750px;
+  margin:25px auto 0;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+/* AGENDAMENTO */
+
+.booking-area {
+  background:linear-gradient(135deg,#fff6fd,#f5e9f8);
+}
+
+.booking-card {
+  max-width:700px;
+  margin:auto;
+  padding:40px;
+  border-radius:25px;
+  background:white;
+  box-shadow:0 12px 35px rgba(80,15,75,.09);
+  text-align:center;
+}
+
+.booking-icon { font-size:45px; margin-bottom:15px; }
+
+.booking-card h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--purple);
+  font-size:35px;
+  margin-bottom:13px;
+}
+
+.booking-card p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+  margin-bottom:25px;
+}
+
+.contact-info {
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:23px;
+}
+
+.contact-item {
+  background:var(--lilac);
+  color:var(--purple);
+  padding:12px 17px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* CHAMADA E RODAPÉ */
+
+.cta {
+  padding:65px 5%;
+  text-align:center;
+  color:white;
+  background:linear-gradient(120deg,var(--deep),var(--purple),#a52b85);
+}
+
+.cta h2 {
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+  margin-bottom:13px;
+}
+
+.cta p {
+  font-size:14px;
+  color:#f4d9ef;
+  margin-bottom:25px;
+}
+
+footer {
+  padding:35px 5%;
+  background:#2d082e;
+  color:white;
+  text-align:center;
+}
+
+.footer-logo {
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  font-style:italic;
+  color:#f0c5eb;
+}
+
+footer p {
+  color:#d9bdd6;
+  font-size:12px;
+  margin-top:12px;
+  line-height:1.7;
+}
+
+.footer-nav {
+  margin:18px 0;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:18px;
+}
+
+.footer-nav button {
+  border:0;
+  background:none;
+  color:white;
+  font-size:12px;
+}
+
+.whatsapp-float {
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:900;
+  width:58px;
+  height:58px;
+  background:#20bd65;
+  color:white;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+  box-shadow:0 7px 22px rgba(0,0,0,.2);
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(20px);
+  transition:.7s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width:800px) {
+  .menu-toggle { display:block; }
+
+  .nav-menu {
+    display:none;
+    position:absolute;
+    top:67px;
+    left:0;
+    right:0;
+    padding:15px 5% 22px;
+    background:#fffafd;
+    flex-direction:column;
+    align-items:stretch;
+    box-shadow:0 12px 20px rgba(50,0,50,.08);
+  }
+
+  .nav-menu.open { display:flex; }
+  .nav-link { text-align:left; }
+
+  .hero { padding:75px 0; }
+
+  .about-grid {
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .gallery-grid { grid-template-columns:repeat(2,1fr); }
+}
+
+@media(max-width:550px) {
+  .section { padding:55px 0; }
+
+  .highlight-grid,
+  .service-grid {
+    grid-template-columns:1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+
+  .gallery-media { aspect-ratio:3/4; }
+
+  .service-card { padding:19px; }
+  .booking-card { padding:30px 20px; }
+  .hero-bottom { gap:20px; }
+  .cta h2 { font-size:29px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav-container">
+
+    <a href="#" class="logo" onclick="showPage('inicio');return false;">
+      <span class="logo-name">Nara</span>
+      <span class="logo-subtitle">ESPAÇO BELEZA</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <nav class="nav-menu" id="navMenu">
+      <button class="nav-link active" data-page="inicio">Início</button>
+      <button class="nav-link" data-page="servicos">Serviços</button>
+      <button class="nav-link" data-page="sobre">Sobre</button>
+      <button class="nav-link" data-page="galeria">Galeria</button>
+      <button class="nav-link" data-page="agendamento">Agendamento</button>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<!-- INÍCIO -->
+
+<section class="page active" id="inicio">
+
+  <div class="hero">
+    <div class="container">
+      <div class="hero-content">
+
+        <span class="hero-label">✿ SEU MOMENTO DE CUIDADO</span>
+
+        <h1>Sua beleza merece <em>um cuidado especial.</em></h1>
+
+        <p>
+          No Nara Espaço Beleza, cada detalhe é pensado
+          para valorizar sua beleza e proporcionar uma
+          experiência especial de cuidado, autoestima e bem-estar.
+        </p>
+
+        <div class="hero-buttons">
+          <button class="btn" onclick="showPage('agendamento')">
+            Agendar horário →
+          </button>
+
+          <button class="btn btn-outline" onclick="showPage('servicos')">
+            Conhecer serviços
+          </button>
+        </div>
+
+        <img
+          class="hero-photo"
+          src="https://res.cloudinary.com/klj98hrf/image/upload/f_auto,q_auto/1001119044"
+          alt="Trabalho do Nara Espaço Beleza"
+          loading="eager">
+
+        <div class="hero-bottom">
+          <div class="hero-stat">
+            <strong>12 serviços</strong>
+            <span>Para cuidar de você</span>
+          </div>
+
+          <div class="hero-stat">
+            <strong>Atendimento especial</strong>
+            <span>Cuidado em cada detalhe</span>
+          </div>
+
+          <div class="hero-stat">
+            <strong>Seu momento</strong>
+            <span>Beleza e autoestima</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <section class="highlights">
+    <div class="container">
+      <div class="highlight-grid">
+
+        <div class="highlight reveal">
+          <div class="highlight-icon">🌸</div>
+          <h3>Cuidado especial</h3>
+          <p>Um espaço pensado para você se sentir bem.</p>
+        </div>
+
+        <div class="highlight reveal">
+          <div class="highlight-icon">✨</div>
+          <h3>Beleza e autoestima</h3>
+          <p>Serviços para realçar sua beleza e seu estilo.</p>
+        </div>
+
+        <div class="highlight reveal">
+          <div class="highlight-icon">💜</div>
+          <h3>Atendimento</h3>
+          <p>Entre em contato e encontre seu horário.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="section-heading reveal">
+        <span>Conheça nossos serviços</span>
+        <h2>Um cuidado para cada detalhe</h2>
+        <p>Explore nossas categorias e descubra o serviço ideal para você.</p>
+      </div>
+
+      <div class="highlight-grid">
+        <div class="highlight">
+          <div class="highlight-icon">💇‍♀️</div>
+          <h3>Cabelos</h3>
+          <p>Cortes, coloração, hidratação e muito mais.</p>
+        </div>
+
+        <div class="highlight">
+          <div class="highlight-icon">👁️</div>
+          <h3>Olhar</h3>
+          <p>Cuidados com sobrancelhas e cílios.</p>
+        </div>
+
+        <div class="highlight">
+          <div class="highlight-icon">💅</div>
+          <h3>Unhas</h3>
+          <p>Cuidados e alongamentos.</p>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:30px">
+        <button class="btn" onclick="showPage('servicos')">
+          Ver todos os serviços →
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>Seu próximo momento de beleza começa aqui.</h2>
+    <p>Escolha seu serviço e agende seu horário.</p>
+    <button class="btn" style="background:white;color:#65085f"
+      onclick="showPage('agendamento')">
+      Quero agendar
+    </button>
+  </section>
+
+</section>
+
+<!-- SERVIÇOS -->
+
+<section class="page" id="servicos">
+
+  <div class="services-banner">
+    <div class="container">
+      <h1>Nossos Serviços</h1>
+      <p>Descubra tudo o que preparamos para cuidar de você.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="section-heading">
+        <span>Escolha sua categoria</span>
+        <h2>Encontre seu próximo cuidado</h2>
+        <p>Selecione uma categoria para visualizar os procedimentos.</p>
+      </div>
+
+      <div class="category-list">
+        <button class="category-btn active" data-category="cabelos">💇‍♀️ Cabelos</button>
+        <button class="category-btn" data-category="olhar">👁️ Sobrancelhas e cílios</button>
+        <button class="category-btn" data-category="unhas">💅 Unhas</button>
+      </div>
+
+      <div class="service-grid">
+
+        <article class="service-card" data-category="cabelos">
+          <div class="service-top">
+            <span class="service-icon">✂️</span>
+            <h3>Corte</h3>
+            <span class="service-price">R$ 40</span>
+          </div>
+          <p>Renovação do visual através de um corte que valoriza seu estilo.</p>
+          <div class="service-footer">
+            <button onclick="bookService('Corte')">Agendar este serviço →</button>
+          </div>
+        </article>
+
+        <article class="service-card" data-category="cabelos">
+          <div class="service-top">
+            <span class="service-icon">🎨</span>
+            <h3>Tintura</h3>
+            <span class="service-price">R$ 40</span>
+          </div>
+          <p>Coloração dos fios para renovar a aparência e transformar o visual.</p>
+          <div class="service-footer">
+            <button onclick="bookService('Tintura')">Agendar este serviço →</button>
+          </div>
+        </article>
+
+        <article class="service-card" data-category="cabelos">
+          <div class="service-top">
+            <span class="service-icon">💨</span>
+            <h3>Escova</h3>
+            <span class="service-price">R$ 50</span>
+          </div>
+          <p>Finalização dos cabelos com escova e modelagem.</p>
+          <div class="service-footer">
+            <button onclick="bookService('Escova')">Agendar este serviço →</button>
+          </div>
+        </article>
+
+        <article class="service-card" data-category="cabelos">
+          <div class="service-top">
+            <span class="service-icon">🧴</span>
+            <h3>Hidratação</h3>
+            <span class="service-price">R$ 60</span>
+          </div>
+          <p>Tratamento capilar voltado para devolver maciez e hidratação aos fios.</p>
+          <div class="service-footer">
+            <button onclick="bookService('Hidratação')">Agendar este serviço →</button>
+          </div>
+        </article>
+
+        <article class="service-card" data-category="cabelos">
+          <div class="service-top">
+            <span class="service-icon">✨</span>
+            <h3>Progressiva</h3>
+            <span class="service-price">R$ 200</span>
+          </div>
+          <p>Procedimento de alinhamento capilar e redução de volume.</p>
+          <div class="service-footer">
+            <button onclick="bookService('Progressiva')">Agendar este serviço →</button>
+          </div>
+        </article>
+
+        <article class="service-card" data-category="cabelos">
+          <div class="service-top">
+            <span class="service-icon">💇</span>
+            <h3>Aplicação de mega hair</h3>
+            <span class="service-price">R$ 80</span>
+          </div>
+          <p>Aplicação de extensões para proporcionar comprimento e volume.</p>
+          <div class="service-footer">
+            <button onclick="bookService('Aplicação de mega hair')">Agendar este serviço →</button>
+          </div>
+        </article>
+
+        <article class="service-card" data-category="cabelos">
+          <div class="service-top">
+            <span class="service-icon">🌟</span>
+            <h3>Mechas / Luzes</h3>
+            <span class="service-price">A partir de R$ 350</span>
+          </div>
+          <p>Técnicas de iluminação para criar efeitos de cor personalizados.</p>
+          <div class="service-footer">
+            <button onclick="bookService('Mechas / Luzes')">Agendar este serviço →</button>
+          </div>
+        </article>
+
+        <article class="service-card" data-category="olhar">
+          <div class="service-top">
+            <span class="service-icon">🌸</span>
+            <h3>Sobrancelha</h3>
+            <span class="service-price">R$ 40</span>
+          </div>
+          <p>Design e cuidado para valorizar o formato natural do olhar.</p>
+          <div class="service-footer">
+            <button onclick="bookService('Sobrancelha')">Agendar este serviço →</button>
+          </div>
+        </article>
+
+        <article class="service-card" data-category="olhar">
+          <div class="service-top">
+            <span class="service-icon">🌿</span>
+            <h3>Henna</h3>
+            <span class="service-price">R$ 60</span>
+          </div>
+          <p>Aplicação de henna para realçar visualmente as sobrancelhas.</p>
+          <div class="service-footer">
+            <button onclick="bookService('Henna')">Agendar este serviço →</button>
+          </div>
+        </article>
+
+        <article class="service-card" data-category="olhar">
+          <div class="service-top">
+            <span class="service-icon">👁️</span>
+            <h3>Cílios tufinho</h3>
+            <span class="service-price">R$ 50</span>
+          </div>
+          <p>Aplicação de tufos para proporcionar destaque ao olhar.</p>
+          <div class="service-footer">
+            <button onclick="bookService('Cílios tufinho')">Agendar este serviço →</button>
+          </div>
+        </article>
+
+        <article class="service-card" data-category="unhas">
+          <div class="service-top">
+            <span class="service-icon">💅</span>
+            <h3>Pé e mão</h3>
+            <span class="service-price">R$ 60</span>
+          </div>
+          <p>Cuidados e embelezamento das unhas das mãos e dos pés.</p>
+          <div class="service-footer">
+            <button onclick="bookService('Pé e mão')">Agendar este serviço →</button>
+          </div>
+        </article>
+
+        <article class="service-card" data-category="unhas">
+          <div class="service-top">
+            <span class="service-icon">💎</span>
+            <h3>Alongamento de unhas de gel</h3>
+            <span class="service-price">A partir de R$ 120</span>
+          </div>
+          <p>Alongamento em gel para proporcionar comprimento e acabamento personalizado.</p>
+          <div class="service-footer">
+            <button onclick="bookService('Alongamento de unhas de gel')">Agendar este serviço →</button>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="price-note">
+        * Os valores podem variar conforme o procedimento e a avaliação.
+      </p>
+
+    </div>
+  </section>
+
+</section>
+
+<!-- SOBRE -->
+
+<section class="page" id="sobre">
+
+  <section class="section">
+    <div class="container">
+
+      <div class="about-grid">
+
+        <img
+          class="about-image"
+          src="https://res.cloudinary.com/klj98hrf/image/upload/f_auto,q_auto/1001119042"
+          alt="Trabalho do Nara Espaço Beleza"
+          loading="lazy">
+
+        <div class="about-text">
+          <span class="about-tag">NOSSA ESSÊNCIA</span>
+
+          <h2>Mais do que beleza, um momento para você.</h2>
+
+          <p>
+            O Nara Espaço Beleza é um espaço dedicado aos cuidados
+            pessoais, à beleza e à autoestima.
+          </p>
+
+          <p>
+            Nosso propósito é oferecer serviços que valorizem
+            cada detalhe, respeitando seu estilo e proporcionando
+            uma experiência especial.
+          </p>
+
+          <p>
+            Aqui, cada atendimento é uma oportunidade
+            de reservar um momento para cuidar de si mesma.
+          </p>
+
+          <button class="btn" onclick="showPage('agendamento')">
+            Conhecer nossos horários →
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+</section>
+
+<!-- GALERIA -->
+
+<section class="page" id="galeria">
+
+  <div class="gallery-intro">
+    <div class="container">
+      <h1>Galeria de beleza</h1>
+      <p>Conheça alguns trabalhos e resultados do Nara Espaço Beleza.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="section-heading">
+        <span>Nosso portfólio</span>
+        <h2>Beleza em cada detalhe</h2>
+        <p>Confira fotos e vídeos dos trabalhos realizados.</p>
+      </div>
+
+      <div class="category-list gallery-filters">
+        <button class="category-btn active" data-filter="todos">Todos</button>
+        <button class="category-btn" data-filter="foto">Fotos</button>
+        <button class="category-btn" data-filter="video">Vídeos</button>
+      </div>
+
+      <div class="gallery-grid">
+
+        <article class="gallery-card" data-kind="foto">
+          <div class="gallery-media">
+            <img
+              src="https://res.cloudinary.com/klj98hrf/image/upload/f_auto,q_auto/1001119044"
+              alt="Trabalho de beleza do salão"
+              loading="lazy">
+            <span class="media-type">FOTO</span>
+          </div>
+          <div class="gallery-caption">
+            <h3>Trabalho especial</h3>
+            <p>Registro de um trabalho realizado no salão.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-kind="foto">
+          <div class="gallery-media">
+            <img
+              src="https://res.cloudinary.com/klj98hrf/image/upload/f_auto,q_auto/1001119042"
+              alt="Resultado de trabalho no salão"
+              loading="lazy">
+            <span class="media-type">FOTO</span>
+          </div>
+          <div class="gallery-caption">
+            <h3>Beleza em detalhes</h3>
+            <p>Um registro do Nara Espaço Beleza.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-kind="video">
+          <div class="gallery-media">
+            <video controls playsinline preload="metadata">
+              <source src="https://files.catbox.moe/9jxaxy.mp4" type="video/mp4">
+              Seu navegador não suporta vídeo.
+            </video>
+            <span class="media-type">VÍDEO</span>
+          </div>
+          <div class="gallery-caption">
+            <h3>Vídeo de apresentação</h3>
+            <p>Confira um dos trabalhos em vídeo.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-kind="video">
+          <div class="gallery-media">
+            <video controls playsinline preload="metadata">
+              <source src="https://files.catbox.moe/cepcno.mp4" type="video/mp4">
+              Seu navegador não suporta vídeo.
+            </video>
+            <span class="media-type">VÍDEO</span>
+          </div>
+          <div class="gallery-caption">
+            <h3>Detalhes do trabalho</h3>
+            <p>Um registro em vídeo do salão.</p>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-kind="video">
+          <div class="gallery-media">
+            <video controls playsinline preload="metadata">
+              <source src="https://files.catbox.moe/2sirdv.mp4" type="video/mp4">
+              Seu navegador não suporta vídeo.
+            </video>
+            <span class="media-type">VÍDEO</span>
+          </div>
+          <div class="gallery-caption">
+            <h3>Resultados e beleza</h3>
+            <p>Confira mais um trabalho em vídeo.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="gallery-disclaimer">
+        As imagens e vídeos são materiais enviados para este projeto.
+        Confirme a autorização de publicação das pessoas que aparecem neles.
+      </p>
+
+    </div>
+  </section>
+
+</section>
+
+<!-- AGENDAMENTO -->
+
+<section class="page" id="agendamento">
+
+  <section class="section booking-area">
+
+    <div class="container">
+
+      <div class="section-heading">
+        <span>Seu momento especial</span>
+        <h2>Vamos agendar?</h2>
+        <p>
+          Escolha seu serviço e entre em contato
+          diretamente com o Nara Espaço Beleza.
+        </p>
+      </div>
+
+      <div class="booking-card">
+
+        <div class="booking-icon">💜</div>
+
+        <h2>Reserve seu horário</h2>
+
+        <p>
+          Estamos prontas para atender você!
+          Clique no botão abaixo para conversar pelo WhatsApp
+          e consultar a disponibilidade de horários.
+        </p>
+
+        <a class="btn"
+           href="https://wa.me/5562991097869"
+           target="_blank"
+           rel="noopener">
+          💬 Conversar pelo WhatsApp
+        </a>
+
+        <div class="contact-info">
+          <div class="contact-item">📱 (62) 99109-7869</div>
+          <div class="contact-item">🌸 Nara Espaço Beleza</div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="cta">
+    <h2>Será um prazer receber você!</h2>
+    <p>Cuide de você. Você merece esse momento.</p>
+
+    <a class="btn"
+       style="background:white;color:#65085f"
+       href="https://wa.me/5562991097869"
+       target="_blank"
+       rel="noopener">
+      Falar com o salão
+    </a>
+  </section>
+
+</section>
+
+</main>
+
+<footer>
+
+  <div class="footer-logo">Nara Espaço Beleza</div>
+
+  <div class="footer-nav">
+    <button onclick="showPage('inicio')">Início</button>
+    <button onclick="showPage('servicos')">Serviços</button>
+    <button onclick="showPage('sobre')">Sobre</button>
+    <button onclick="showPage('galeria')">Galeria</button>
+    <button onclick="showPage('agendamento')">Agendamento</button>
+  </div>
+
+  <p>
+    Beleza, cuidado e autoestima em cada detalhe.<br>
+    WhatsApp: (62) 99109-7869
+  </p>
+
+  <p style="margin-top:20px">
+    © 2026 Nara Espaço Beleza. Todos os direitos reservados.
+  </p>
+
+  <p style="color:#d7a8ce">
+    Desenvolvido por TechNova.
+  </p>
+
+</footer>
+
+<a class="whatsapp-float"
+   href="https://wa.me/5562991097869"
+   target="_blank"
+   rel="noopener"
+   aria-label="Conversar pelo WhatsApp">
+  ☎
+</a>
+
+<script src="script.js"></script>
+
+</body>
+</html>
